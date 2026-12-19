@@ -1,9 +1,0 @@
-cssDeclarationSorterOrder: alphabetical
-printWidth: 120
-singleQuote: true
-useTabs: true
-
-plugins:
-  - prettier-plugin-css-order
-  - prettier-plugin-svelte
-  - prettier-plugin-tailwindcss

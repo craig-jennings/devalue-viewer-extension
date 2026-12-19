@@ -1,14 +1,13 @@
-import { defineConfig } from 'vite';
-import { viteStaticCopy } from 'vite-plugin-static-copy';
-import { resolve } from 'path';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
+import { resolve } from 'path';
+import { defineConfig } from 'vite';
+import { viteStaticCopy } from 'vite-plugin-static-copy';
 
 export default defineConfig({
 	build: {
 		emptyOutDir: true,
 		minify: true,
-		outDir: 'dist',
 
 		rollupOptions: {
 			input: {

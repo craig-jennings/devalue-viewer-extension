@@ -2,7 +2,6 @@
 	"compilerOptions": {
 		"allowImportingTsExtensions": true,
 		"erasableSyntaxOnly": true,
-		"esModuleInterop": true,
 		"forceConsistentCasingInFileNames": true,
 		"lib": ["esnext", "dom"],
 		"module": "esnext",
@@ -15,8 +14,9 @@
 		"skipLibCheck": true,
 		"strict": true,
 		"target": "esnext",
-		"types": ["chrome"]
+		"types": ["chrome", "vite/client"]
 	},
-	"include": ["src/**/*"],
-	"exclude": ["node_modules", "dist"]
+	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
+	"include": ["src", "oxfmt.config.ts", "vite.config.ts"],
+	"exclude": ["dist", "node_modules"]
 }

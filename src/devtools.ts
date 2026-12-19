@@ -16,13 +16,11 @@ async function enrichRequest(request: chrome.devtools.network.Request): Promise<
 }
 
 chrome.devtools.network.onRequestFinished.addListener(async (request) => {
-	// Only capture fetch/XHR requests
 	const type = request.request.url.includes('chrome-extension://')
 		? 'other'
 		: ((request as any)._resourceType || '').toLowerCase();
 
 	if (type === 'fetch' || type === 'xhr') {
-		// `getContent` doesn't survive serialization, so we need to fetch it now
 		const enrichedRequest = await enrichRequest(request);
 
 		if (panelWindow) {

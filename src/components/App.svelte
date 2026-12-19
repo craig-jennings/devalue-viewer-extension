@@ -8,7 +8,6 @@
 
 	/* -- Runes -- */
 	$effect(() => {
-		// Listen for messages from devtools.ts
 		const handleMessage = (event: MessageEvent) => {
 			if (event.data.type === 'NEW_REQUEST') {
 				requestStore.add(event.data.request);

@@ -2,7 +2,6 @@ export async function copyToClipboard(text: string) {
 	try {
 		await navigator.clipboard.writeText(text);
 	} catch {
-		// DevTools panels block the Clipboard API via permissions policy, so fall back to execCommand
 		const textarea = document.createElement('textarea');
 		textarea.value = text;
 		textarea.style.position = 'fixed';

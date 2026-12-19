@@ -26,18 +26,24 @@
 			<button
 				role="tab"
 				class={['tab', activeTab === 'REQUEST' ? 'active' : '']}
-				onclick={() => (activeTab = 'REQUEST')}>Request</button
+				onclick={() => (activeTab = 'REQUEST')}
 			>
+				Request
+			</button>
 			<button
 				role="tab"
 				class={['tab', activeTab === 'RESPONSE' ? 'active' : '']}
-				onclick={() => (activeTab = 'RESPONSE')}>Response</button
+				onclick={() => (activeTab = 'RESPONSE')}
 			>
+				Response
+			</button>
 			<button
 				role="tab"
 				class={['tab', activeTab === 'DEVALUED' ? 'active' : '']}
-				onclick={() => (activeTab = 'DEVALUED')}>Devalued</button
+				onclick={() => (activeTab = 'DEVALUED')}
 			>
+				Devalued
+			</button>
 		</div>
 
 		<div class={['tab-panel', activeTab === 'REQUEST' ? 'block' : 'hidden']}>

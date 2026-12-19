@@ -1,2 +1,6 @@
-dist/
-node_modules/
+# Directories
+/.agents
+/dist
+/node_modules
+
+# Files
