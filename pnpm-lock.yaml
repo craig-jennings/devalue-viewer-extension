@@ -204,6 +204,12 @@ importers:
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
+      '@ui-sdk/core':
+        specifier: 0.1.0-beta.26
+        version: 0.1.0-beta.26
+      '@ui-sdk/svelte':
+        specifier: 0.1.0-beta.26
+        version: 0.1.0-beta.26(@ui-sdk/core@0.1.0-beta.26)(svelte@5.61.1)
       oxfmt:
         specifier: 0.83.0
         version: 0.83.0(svelte@5.61.1)
@@ -722,6 +728,15 @@ packages:
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
+
+  '@ui-sdk/core@0.1.0-beta.26':
+    resolution: {integrity: sha512-VP0AQxU2PBtFuVSXFUew4p80KVy0HuQY9rDKTgqO6C3ipRDeVSEsG7gX/nT3pJmm0Lb0ecXF6aJnURHsvcUuqw==}
+
+  '@ui-sdk/svelte@0.1.0-beta.26':
+    resolution: {integrity: sha512-a216c1X1iTCNA6OM+AZVXrlhFBUTsJ8yqxzN4YfnWYABPhBMcbuJ5JS0bIBjcKvJOD4/wUV114lUD+U3K0mc2A==}
+    peerDependencies:
+      '@ui-sdk/core': ^0.1.0-beta.26
+      svelte: '>=5.33'
 
   acorn@8.19.2:
     resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
@@ -1404,6 +1419,13 @@ snapshots:
 
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
+
+  '@ui-sdk/core@0.1.0-beta.26': {}
+
+  '@ui-sdk/svelte@0.1.0-beta.26(@ui-sdk/core@0.1.0-beta.26)(svelte@5.61.1)':
+    dependencies:
+      '@ui-sdk/core': 0.1.0-beta.26
+      svelte: 5.61.1
 
   acorn@8.19.2: {}
 

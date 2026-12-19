@@ -1,10 +1,10 @@
 <script lang="ts">
+	import { Resizable, ResizableHandle, ResizablePanel } from '@ui-sdk/svelte/resizable';
 	import { requestStore } from '../stores/requests.svelte';
 	import { type EnrichedRequest } from '../types/enriched-request';
 	import ActiveRequest from './ActiveRequest.svelte';
 	import Header from './Header.svelte';
 	import RequestList from './RequestList.svelte';
-	import Resizable from './Resizable.svelte';
 
 	/* -- Runes -- */
 	$effect(() => {
@@ -29,25 +29,46 @@
 <Header />
 
 <main>
-	<Resizable>
-		<RequestList />
+	<Resizable class="split">
+		<ResizablePanel class="panel" defaultSize="200px" minSize="120px">
+			<RequestList />
+		</ResizablePanel>
+		<ResizableHandle aria-label="Resize request list" class="handle" />
+		<ResizablePanel class="panel" minSize={30}>
+			<ActiveRequest />
+		</ResizablePanel>
 	</Resizable>
-
-	<div class="request">
-		<ActiveRequest />
-	</div>
 </main>
 
 <style>
 	main {
-		display: flex;
-		min-height: calc(100vh - var(--header-height));
-	}
+		height: calc(100vh - var(--header-height));
 
-	.request {
-		flex: 1 1 0;
-		max-height: calc(100vh - var(--header-height));
-		min-inline-size: 0;
-		overflow-y: auto;
+		:global {
+			.split {
+				height: 100%;
+			}
+
+			.panel {
+				min-inline-size: 0;
+				overflow-y: auto;
+			}
+
+			.handle {
+				background: var(--color-zinc-400);
+				inline-size: 0.2rem;
+				transition: background 200ms ease-out;
+
+				&[data-hovering],
+				&[data-dragging] {
+					background: var(--color-zinc-300);
+				}
+
+				&:focus-visible {
+					background: var(--color-blue-500);
+					outline: none;
+				}
+			}
+		}
 	}
 </style>
